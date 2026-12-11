@@ -148,6 +148,37 @@ export const PROMISES = [
   },
 ];
 
+// ── Google reviews ─────────────────────────────────────────────
+// Paste real reviews from the shop's Google Maps / Business Profile page.
+// The section stays hidden until at least one review is added.
+export type Review = {
+  name: string; // as shown on Google
+  rating: number; // 1–5
+  text: string;
+  when?: string; // optional, e.g. "March 2026"
+};
+
+export const REVIEWS: Review[] = [];
+
+// Design samples only — written for the layout, not by customers. They are shown
+// labelled "Sample review" while REVIEWS is empty and disappear once real ones are added.
+export const SAMPLE_REVIEWS: Review[] = [
+  { name: "Anjali Menon", rating: 5, text: "Bought my wedding necklace and bangles here. The staff were patient through three visits and helped me match everything to my kasavu saree." },
+  { name: "Rahul Nair", rating: 5, text: "Came in for a simple engagement ring and left with exactly what we wanted. Hallmark and weight explained clearly before billing." },
+  { name: "Fathima Rasheed", rating: 4, text: "Lovely collection of light-weight daily wear chains. It gets busy on weekends, so go on a weekday if you want time to browse." },
+  { name: "Lakshmi Iyer", rating: 5, text: "My mother has bought gold from Mahalakshmi for years, and now I do too. The kasu mala for my daughter's wedding came out beautifully, and they finished it a week before the date." },
+  { name: "Arjun Pillai", rating: 5, text: "Exchanged some old jewellery for a new chain. They weighed it in front of us and explained the deduction clearly. No pressure at all." },
+  { name: "Sneha Thomas", rating: 5, text: "Got a pair of jhumkas resized and polished. They look brand new. Friendly people and a calm showroom." },
+  { name: "Mohammed Shafi", rating: 4, text: "Good designs in palakka and manga mala. Prices are in line with the day's gold rate and the making charges were explained upfront." },
+  { name: "Divya Krishnan", rating: 5, text: "Bought a diamond nose pin as a gift for my sister. They helped me choose within my budget and packed it beautifully." },
+];
+
+export const GOOGLE_REVIEWS = {
+  rating: 0, // overall Google rating, e.g. 4.8
+  count: 0, // total number of Google reviews
+  url: "", // link to the shop's Google Maps page
+};
+
 export const CRAFT_FACTS = [
   { title: "22K gold", text: "BIS hallmarked" },
   { title: "HUID", text: "On every piece" },
@@ -159,5 +190,6 @@ export const NAV_LINKS = [
   { href: "/collections", label: "Collections" },
   { href: "/#best-sellers", label: "Best sellers" },
   { href: "/#gold-rate", label: "Gold rate" },
+  { href: "/#reviews", label: "Reviews" },
   { href: "/#visit", label: "Visit" },
 ];

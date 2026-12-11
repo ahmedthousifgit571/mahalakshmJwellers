@@ -15,6 +15,7 @@ import { Anatomy, Craft, Hero, Metals, Zari } from "./sections/Intro";
 import Runway from "./sections/Runway";
 import BestSellers from "./sections/BestSellers";
 import Editorial from "./sections/Editorial";
+import Reviews from "./sections/Reviews";
 import { Footer, GoldRate, Heritage, Promises, Visit } from "./sections/Outro";
 
 const Scene = dynamic(() => import("./three/Scene"), { ssr: false });
@@ -89,6 +90,7 @@ export default function Experience() {
         <GoldRate />
         <Promises />
         <Zari />
+        <Reviews />
         <Visit />
         <Footer />
       </main>

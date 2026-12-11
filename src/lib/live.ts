@@ -94,6 +94,8 @@ export const POSES: Record<string, PoseDef> = {
   // phones: no room beside the text, so the ring steps out until the footer
   rate: { ...base, x: 1.75, y: -0.05, s: 0.6, rx: 0.55, spin: 1, mobile: { x: 0, y: 2.9, s: 0.3 } },
   promise: { ...base, x: -1.85, y: 0.05, s: 0.62, rx: 0.7, rz: 0.25, spin: 0.8, mobile: { x: 0, y: 2.9, s: 0.3 } },
+  // reviews are all text, so the ring stays out of frame
+  reviews: { ...base, x: 1.2, y: 2.9, s: 0.34, spin: 0.6, dust: 1 },
   // the visit text is centred, so the ring waits above the screen and drops into the footer
   visit: { ...base, y: 2.9, s: 0.34, rx: 0.4, spin: 0.6, dust: 1, mobile: { y: 2.9, s: 0.3 } },
   footer: { ...base, y: 0.55, s: 0.42, rx: 0.3, spin: 0.45, dust: 1, mobile: { y: 0.8, s: 0.32 } },
