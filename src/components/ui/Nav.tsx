@@ -79,7 +79,7 @@ export default function Nav() {
           ))}
         </nav>
         <a href="/#visit" onClick={goTo} className="nav__book">
-          Book a visit
+          Visit us
         </a>
         <button
           ref={toggle}
@@ -103,7 +103,7 @@ export default function Nav() {
         </nav>
         <div className="menu__foot">
           <a href="/#visit" onClick={goAndClose} className="btn btn--zari">
-            Book a showroom visit
+            Visit the showroom
           </a>
           <a href={waLink(WA_MESSAGES.general)} target="_blank" rel="noreferrer" className="btn-text">
             Message us on WhatsApp

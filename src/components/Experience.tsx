@@ -15,8 +15,9 @@ import { Anatomy, Craft, Hero, Metals, Zari } from "./sections/Intro";
 import Runway from "./sections/Runway";
 import BestSellers from "./sections/BestSellers";
 import Editorial from "./sections/Editorial";
+import Gallery from "./sections/Gallery";
 import Reviews from "./sections/Reviews";
-import { Footer, GoldRate, Heritage, Promises, Visit } from "./sections/Outro";
+import { Footer, Heritage, PriceGuide, Promises, Visit } from "./sections/Outro";
 
 const Scene = dynamic(() => import("./three/Scene"), { ssr: false });
 
@@ -87,8 +88,10 @@ export default function Experience() {
         <Zari />
         <Heritage />
         <Zari />
-        <GoldRate />
+        <PriceGuide />
         <Promises />
+        <Zari />
+        <Gallery />
         <Zari />
         <Reviews />
         <Visit />

@@ -94,6 +94,8 @@ export const POSES: Record<string, PoseDef> = {
   // phones: no room beside the text, so the ring steps out until the footer
   rate: { ...base, x: 1.75, y: -0.05, s: 0.6, rx: 0.55, spin: 1, mobile: { x: 0, y: 2.9, s: 0.3 } },
   promise: { ...base, x: -1.85, y: 0.05, s: 0.62, rx: 0.7, rz: 0.25, spin: 0.8, mobile: { x: 0, y: 2.9, s: 0.3 } },
+  // the showroom photographs fill the screen, so the ring steps out of frame
+  gallery: { ...base, x: 1.2, y: 2.9, s: 0.4, spin: 1.2 },
   // reviews are all text, so the ring stays out of frame
   reviews: { ...base, x: 1.2, y: 2.9, s: 0.34, spin: 0.6, dust: 1 },
   // the visit text is centred, so the ring waits above the screen and drops into the footer
@@ -106,10 +108,11 @@ export function poseFor(name: string, mobile: boolean): Pose {
   return mobile && p.mobile ? { ...p, ...p.mobile } : p;
 }
 
+// The plating finishes the 3D ring can be switched between ("One design, three finishes").
 export const METALS = [
-  { key: "yellow", name: "Yellow gold", karat: "22K · 18K", color: "#f3c46a" },
-  { key: "rose", name: "Rose gold", karat: "18K", color: "#f2ae94" },
-  { key: "white", name: "White gold", karat: "18K", color: "#e7e9ee" },
+  { key: "polish", name: "Gold polish", color: "#f3c46a" },
+  { key: "antique", name: "Antique gold", color: "#c9974a" },
+  { key: "rose", name: "Rose gold", color: "#f2ae94" },
 ];
 
 export const live = {

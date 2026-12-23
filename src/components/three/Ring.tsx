@@ -23,6 +23,8 @@ const LABEL_ANCHORS = [
   new THREE.Vector3(R + 0.12, -0.34, 0),
 ];
 const proj = new THREE.Vector3();
+const LABEL_GAP = 16; // px kept clear between one label's text and the next
+const LABEL_LINE_MARGIN = 10; // a moved label's pointer line still meets its text this far from the edge
 
 export function Stone({ geometry }: { geometry: THREE.BufferGeometry }) {
   const scene = useThree((s) => s.scene);
@@ -73,6 +75,7 @@ export default function Ring() {
   const head = useRef<THREE.Mesh>(null);
   const stone = useRef<THREE.Group>(null);
   const labels = useRef<HTMLElement[] | null>(null);
+  const ceilingEl = useRef<HTMLElement | null | undefined>(undefined);
   const spinAcc = useRef(0);
 
   const { bandGeo, headGeo, stoneGeo, gold } = useMemo(
@@ -130,17 +133,50 @@ export default function Ring() {
 
     const op = Math.min(1, Math.max(0, (e - 0.72) / 0.25));
     if (!labels.current) labels.current = Array.from(document.querySelectorAll<HTMLElement>(".ring-label"));
+    const els = labels.current;
     const { width, height } = state.size;
-    labels.current.forEach((el, i) => {
+    // Sizes as laid out last frame, read before anything is written so this never forces a
+    // layout. The heading the labels must stay below (see Anatomy) is read the same way.
+    const texts = els.map((el) => el.lastElementChild as HTMLElement | null);
+    const heights = texts.map((t) => (op > 0 ? (t?.offsetHeight ?? 0) : 0));
+    if (op > 0 && ceilingEl.current === undefined) ceilingEl.current = document.querySelector<HTMLElement>("[data-ring-labels-below]");
+    const ceiling = op > 0 ? ceilingEl.current?.getBoundingClientRect() : undefined;
+    const spots: { i: number; x: number; y: number; c: number; h: number; top: number }[] = [];
+    els.forEach((el, i) => {
       el.style.opacity = String(op);
       if (op <= 0) return;
       proj.copy(LABEL_ANCHORS[i]).applyMatrix4(g.matrixWorld).project(state.camera);
       const x = (proj.x * 0.5 + 0.5) * width;
       const y = (-proj.y * 0.5 + 0.5) * height;
-      el.style.transform = `translate3d(${x + (1 - op) * -16}px, ${y}px, 0) translateY(-50%)`;
+      spots.push({ i, x, y, c: y, h: heights[i], top: -Infinity });
+    });
+    // On small screens the ring is small, so its parts (and their labels) sit close together
+    // and close under the heading. Each label's text may slide up or down from its pointer
+    // line, never so far that the line stops meeting it: first everything is pushed down as
+    // needed (below the heading, then below the label above), then if a label could not go
+    // down far enough, the one above it is lifted instead.
+    spots.sort((a, b) => a.y - b.y);
+    let floor = -Infinity;
+    for (const s of spots) {
+      const reach = Math.max(0, s.h / 2 - LABEL_LINE_MARGIN);
+      const under = ceiling && s.x < ceiling.right ? ceiling.bottom + LABEL_GAP : -Infinity;
+      s.top = Math.max(s.y - reach, under + s.h / 2); // highest its centre may go
+      s.c = Math.min(Math.max(s.y, under + s.h / 2, floor + s.h / 2), s.y + reach);
+      floor = s.c + s.h / 2 + LABEL_GAP;
+    }
+    for (let j = spots.length - 1; j > 0; j--) {
+      const a = spots[j - 1];
+      const b = spots[j];
+      const overlap = a.c + a.h / 2 + LABEL_GAP - (b.c - b.h / 2);
+      if (overlap > 0) a.c = Math.max(a.top, a.c - overlap);
+    }
+    spots.forEach(({ i, x, y, c }) => {
+      els[i].style.transform = `translate3d(${x + (1 - op) * -16}px, ${y}px, 0) translateY(-50%)`;
+      const text = texts[i];
+      if (!text) return;
       // keep the text on screen on narrow phones
-      const text = el.lastElementChild as HTMLElement | null;
-      if (text) text.style.maxWidth = `${Math.max(96, Math.min(260, width - x - 52))}px`;
+      text.style.maxWidth = `${Math.max(96, Math.min(260, width - x - 52))}px`;
+      text.style.transform = Math.abs(c - y) < 0.5 ? "" : `translateY(${c - y}px)`;
     });
   });
 

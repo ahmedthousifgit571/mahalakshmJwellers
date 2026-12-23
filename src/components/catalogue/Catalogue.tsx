@@ -7,13 +7,14 @@ import { Flip } from "gsap/Flip";
 import Lenis from "lenis";
 import {
   CATEGORIES,
-  MATERIALS,
+  FINISHES,
   OCCASIONS,
   PIECES,
   SORTS,
   describe,
   isNew,
   matches,
+  price,
   sortPieces,
   type SortKey,
 } from "@/lib/catalogue";
@@ -23,17 +24,17 @@ import { Footer, Visit } from "@/components/sections/Outro";
 
 gsap.registerPlugin(Flip);
 
-type Filters = { category: string; occasion: string; material: string; sort: SortKey; q: string };
+type Filters = { category: string; occasion: string; finish: string; sort: SortKey; q: string };
 
 const readFilters = (sp: URLSearchParams): Filters => ({
   category: sp.get("category") ?? "",
   occasion: sp.get("occasion") ?? "",
-  material: sp.get("material") ?? "",
+  finish: sp.get("finish") ?? "",
   sort: (sp.get("sort") as SortKey) || "newest",
   q: sp.get("q") ?? "",
 });
 
-/** The full collection: filter by category, occasion and material, sort, and search. */
+/** The full collection: filter by category, occasion and finish, sort by price, and search. */
 export default function Catalogue() {
   const sp = useSearchParams();
   const router = useRouter();
@@ -79,7 +80,7 @@ export default function Catalogue() {
     [f],
   );
   const allCount = useMemo(() => PIECES.filter((p) => matches(p, { ...f, category: "" })).length, [f]);
-  const active = [f.category, f.occasion, f.material, f.q].filter(Boolean).length;
+  const active = [f.category, f.occasion, f.finish, f.q].filter(Boolean).length;
 
   // change filters, keep the URL in step (shareable), and animate the grid between states
   const update = (patch: Partial<Filters>) => {
@@ -87,12 +88,12 @@ export default function Catalogue() {
     const next = { ...f, ...patch };
     setF(next);
     const params = new URLSearchParams();
-    (["category", "occasion", "material", "q"] as const).forEach((k) => next[k] && params.set(k, next[k]));
+    (["category", "occasion", "finish", "q"] as const).forEach((k) => next[k] && params.set(k, next[k]));
     if (next.sort !== "newest") params.set("sort", next.sort);
     const qs = params.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   };
-  const clear = () => update({ category: "", occasion: "", material: "", q: "" });
+  const clear = () => update({ category: "", occasion: "", finish: "", q: "" });
 
   useLayoutEffect(() => {
     const state = flip.current;
@@ -133,17 +134,17 @@ export default function Catalogue() {
         </div>
       </fieldset>
       <fieldset className="facet">
-        <legend>Material</legend>
+        <legend>Finish</legend>
         <div className="facet__row">
-          <button className={chip(!f.material)} aria-pressed={!f.material} onClick={() => update({ material: "" })}>
+          <button className={chip(!f.finish)} aria-pressed={!f.finish} onClick={() => update({ finish: "" })}>
             Any
           </button>
-          {MATERIALS.map((m) => (
+          {FINISHES.map((m) => (
             <button
               key={m.key}
-              className={chip(f.material === m.key)}
-              aria-pressed={f.material === m.key}
-              onClick={() => update({ material: f.material === m.key ? "" : m.key })}
+              className={chip(f.finish === m.key)}
+              aria-pressed={f.finish === m.key}
+              onClick={() => update({ finish: f.finish === m.key ? "" : m.key })}
             >
               {m.label}
             </button>
@@ -173,9 +174,10 @@ export default function Catalogue() {
               The <span className="script">full</span> collection
             </h1>
             <p className="body cat-head__lede">
-              Every piece here is in the showroom to try on. Narrow it down by what you are looking for, then come and
-              see it in the light.
+              Every piece here is in the showroom to try on, and the price you see is the price on the tag. Narrow it
+              down by what you are looking for, then come and see it in the light.
             </p>
+            <p className="small mt-4">Sample pieces and prices shown while the site is in design.</p>
           </div>
         </header>
         <div className="zari" role="presentation" />
@@ -237,7 +239,7 @@ export default function Catalogue() {
               {results.length === 0 ? (
                 <div className="cat-empty">
                   <p className="h3">No pieces match these filters.</p>
-                  <p className="body">Try another category or material, or ask us — we make pieces to order.</p>
+                  <p className="body">Try another category or finish, or send us a photo on WhatsApp and we will look for it.</p>
                   <button className="btn btn--velvet" onClick={clear}>
                     Show all pieces
                   </button>
@@ -254,6 +256,7 @@ export default function Catalogue() {
                         </span>
                         <span className="product__name">{p.name}</span>
                         <span className="product__detail">{describe(p)}</span>
+                        <span className="product__price">{price(p.price)}</span>
                         <span className="product__ask">Visit the store</span>
                       </a>
                     </li>

@@ -1,7 +1,7 @@
 const LABELS = [
-  { title: "The diamond", text: "0.50 carat round brilliant, VVS1, with a grading report" },
-  { title: "Six claws", text: "Set by hand, one at a time, so the stone sits level" },
-  { title: "The band", text: "18K gold, rounded inside for comfort, hallmarked with its HUID" },
+  { title: "The stone", text: "American diamond (CZ), cut to sparkle like the real thing" },
+  { title: "Six claws", text: "Set by hand, then plated with the band so the colour matches" },
+  { title: "The band", text: "Copper base, micro-plated in gold and sealed against tarnish" },
 ];
 
 /** Labels for the exploded ring. Positioned every frame by <Ring/> (screen-projected). */

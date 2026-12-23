@@ -6,9 +6,9 @@ import "@fontsource/manjari/400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Mahalakshmi Jewellery — Fine gold & diamonds, Kochi",
+  title: "Mahalakshmi Gold Covering — One gram gold jewellery, Kochi",
   description:
-    "Hand-crafted gold, certified diamonds and Kerala bridal heritage from Mahalakshmi Jewellery, Kochi.",
+    "Gold covering and one gram gold jewellery in Kochi: Kerala bridal sets, temple jewellery, AD stone pieces and daily wear, priced by the piece.",
 };
 
 export const viewport: Viewport = {

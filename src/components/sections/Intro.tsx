@@ -17,17 +17,18 @@ export function Hero() {
       <div className="hero__stage">
         <div className="frame hero__inner">
           <h1 className="hero__title" data-hero-title>
-            Gold &amp; diamonds <span className="script">made by hand</span> in Kochi
+            Gold covering <span className="script">for every</span> occasion
           </h1>
           <p className="hero__lede" data-hero-fade>
-            Bridal sets, temple jewellery and certified solitaires from our family workshop.
+            One gram gold bridal sets, temple jewellery and daily wear, with the look of real gold at a fraction of the
+            price.
           </p>
           <div className="actions" data-hero-fade>
             <a href="/collections" className="btn btn--zari">
               See the collections
             </a>
             <a href="#visit" onClick={goTo} className="btn-text">
-              Book a showroom visit
+              Visit the showroom
             </a>
           </div>
         </div>
@@ -45,12 +46,12 @@ export function Craft() {
       <div className="frame grid md:grid-cols-12">
         <div className="md:col-start-7 md:col-span-6">
           <h2 className="h2">
-            Every piece <span className="script">is made in</span> our workshop
+            Plated in gold <span className="script">layer by</span> layer
           </h2>
           <p className="body mt-7">
-            Gold arrives as wire and sheet. Our craftsmen draw it, solder it, carve it and polish it at the bench, the
-            way their fathers taught them. Nothing is bought in finished. When a piece is done it goes for
-            hallmarking, and only then into the showroom.
+            Every piece starts as a copper or brass base, shaped and set with its stones. It is then plated in thin
+            layers of gold, polished by hand and sealed with a clear coat that keeps out sweat and moisture. That is
+            what gives it the colour of real gold, and what keeps that colour from fading in a season.
           </p>
           <dl className="facts">
             {CRAFT_FACTS.map((f) => (
@@ -71,11 +72,13 @@ export function Anatomy() {
     <section data-pose="anatomy" data-hold data-tone="cotton" className="cotton h-[220vh]">
       <div className="sticky top-0 h-[100svh] frame flex flex-col justify-start pt-[15vh]">
         <div className="max-w-[26rem]">
-          <h2 className="h2">
+          {/* the ring's part labels keep below this heading on small screens */}
+          <h2 className="h2" data-ring-labels-below>
             What you pay for <span className="script">part by part</span>
           </h2>
           <p className="body mt-6 hidden md:block">
-            A solitaire is three things: the stone, the claws that hold it and the band. Here is what goes into each.
+            A stone-set ring is three things: the stone, the claws that hold it and the band. Here is what goes into
+            each, and why it lasts.
           </p>
         </div>
       </div>
@@ -88,8 +91,8 @@ export function Metals() {
   return (
     <section data-pose="metals" data-hold data-tone="cotton" className="cotton h-[170vh]">
       <div className="sticky top-0 h-[100svh] frame flex flex-col items-center justify-between pt-[14vh] pb-[9vh] text-center">
-        <h2 className="h2 max-w-[14ch]">One ring, three golds</h2>
-        <div className="metals" role="radiogroup" aria-label="Gold colour">
+        <h2 className="h2 max-w-[14ch]">One design, three finishes</h2>
+        <div className="metals" role="radiogroup" aria-label="Finish">
           {METALS.map((m, i) => (
             <button
               key={m.key}

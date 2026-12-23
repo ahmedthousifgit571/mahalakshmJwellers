@@ -661,7 +661,7 @@ html.menu-open .wordmark__lotus {
   color: var(--zari-light);
 }
 
-/* ── gold rate ────────────────────────────────────── */
+/* ── price guide ──────────────────────────────────── */
 .rate-section,
 .promise-section {
   padding-block: 24vh;
@@ -854,6 +854,13 @@ html.menu-open .wordmark__lotus {
   }
   .ring-label__text {
     max-width: 15ch;
+  }
+}
+/* the smallest phones have no room for three labels with descriptions between the
+   heading and the ring, so the labels name the parts only */
+@media (max-aspect-ratio: 85/100) and (max-width: 340px), (max-aspect-ratio: 85/100) and (max-height: 600px) {
+  .ring-label__text > span {
+    display: none;
   }
 }
 
@@ -1758,5 +1765,489 @@ html.menu-open .nav[data-solid="true"] {
   .rcard {
     width: 82vw;
     padding: 22px 22px 18px;
+  }
+}
+
+/* ── showroom gallery ─────────────────────────────── */
+.gallery {
+  position: relative;
+  color: var(--cotton);
+  background: var(--velvet-deep);
+  --soft: rgba(231, 225, 211, 0.86);
+}
+
+/* part one: the showroom through an arch, which opens as you scroll */
+.gal-door {
+  position: relative;
+  height: 240svh;
+}
+.gal-door__stage {
+  /* the arch, as insets from the screen edges. The script reads where it lands in pixels. */
+  --word: clamp(48px, min(8.4vw, 15svh), 164px);
+  --arch-t: max(19%, 140px); /* never closer to the top than the lotus under the nav allows */
+  --arch-b: 8%;
+  --arch-x: 35.5%;
+  --ring: 14px; /* the gold outline sits this far outside the arch */
+  --gap: 2.2vw;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(55% 75% at 50% 58%, var(--velvet-sheen) 0%, var(--velvet) 45%, var(--velvet-deep) 100%);
+}
+.gal-door__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(var(--arch-t) var(--arch-x) var(--arch-b) var(--arch-x) round 50vw 50vw 0vw 0vw);
+}
+.gal-door__img {
+  position: absolute;
+  inset: 0;
+}
+.gal-door__img img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.gal-door__shade {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  background:
+    linear-gradient(0deg, rgba(20, 4, 8, 0.78) 0%, rgba(20, 4, 8, 0) 42%),
+    linear-gradient(180deg, rgba(20, 4, 8, 0.45) 0%, rgba(20, 4, 8, 0) 22%);
+}
+.gal-door__frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* a thin gold line a little outside the arch, like the edge of a temple doorway */
+.gal-door__arch {
+  position: absolute;
+  top: calc(var(--arch-t) - var(--ring));
+  bottom: calc(var(--arch-b) - var(--ring));
+  left: calc(var(--arch-x) - var(--ring));
+  right: calc(var(--arch-x) - var(--ring));
+  border: 1px solid rgba(223, 189, 116, 0.55);
+  border-radius: 50vw 50vw 0 0;
+}
+.gal-door__lotus {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--arch-t) - var(--ring) - 50px);
+  width: 46px;
+  margin-left: -23px;
+  color: var(--zari-light);
+}
+.gal-door__word {
+  position: absolute;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-stretch: 62.5%;
+  text-transform: uppercase;
+  font-size: var(--word);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.gal-door__word > span {
+  display: block;
+}
+.gal-door__word--l {
+  right: calc(100% - var(--arch-x) + var(--gap));
+  top: 30%;
+}
+.gal-door__word--r {
+  left: calc(100% - var(--arch-x) + var(--gap));
+  top: 50%;
+}
+.gal-door__script {
+  position: absolute;
+  left: calc(100% - var(--arch-x) + var(--gap));
+  /* the line tilts up towards its right end; the extra 0.4em keeps that clear of "Inside" */
+  top: calc(50% + var(--word) + 0.4em);
+  font-size: clamp(38px, 4.2vw, 80px);
+}
+.gal-door__caption {
+  position: absolute;
+  left: var(--frame);
+  right: var(--frame);
+  bottom: clamp(28px, 6svh, 64px);
+  visibility: hidden;
+  font-family: var(--serif);
+  font-weight: 650;
+  font-stretch: 87.5%;
+  font-size: clamp(24px, 2.2vw, 36px);
+  line-height: 1.15;
+}
+.gal-door__caption span {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--sans);
+  font-weight: 420;
+  font-stretch: 100%;
+  font-size: 15px;
+  color: var(--soft);
+}
+
+/* part two: the screen holds while the photographs travel past. The heading takes what
+   it needs; the photos are sized to whatever height is left (the rail). */
+.gal-walk {
+  position: relative;
+  height: 500svh; /* the script sets the real height from the strip's length */
+}
+.gal-walk__stage {
+  --head: clamp(92px, 13svh, 140px);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--head);
+  padding-bottom: calc(5svh + 26px); /* room for the progress line */
+  background: radial-gradient(110% 85% at 68% 42%, var(--velvet-sheen) 0%, var(--velvet) 48%, var(--velvet-deep) 100%);
+}
+.gal-walk__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.gal-walk__title {
+  font-family: var(--serif);
+  font-weight: 650;
+  font-stretch: 87.5%;
+  font-size: clamp(22px, 2vw, 32px);
+  line-height: 1.1;
+}
+.gal-walk__lede {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.gal-walk__count {
+  flex: none;
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 0.85;
+  color: var(--zari-light);
+}
+.gal-walk__now {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-stretch: 62.5%;
+  font-size: clamp(40px, 4vw, 72px);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.gal-walk__total {
+  font-size: 16px;
+  color: var(--soft);
+}
+.gal-walk__rail {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: clamp(18px, 4svh, 48px);
+  container-type: size;
+}
+.gal-walk__track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(36px, 5vw, 96px);
+  width: max-content;
+  padding-inline: var(--frame);
+  will-change: transform;
+}
+.gal-walk__progress {
+  position: absolute;
+  left: var(--frame);
+  right: var(--frame);
+  bottom: 5svh;
+  height: 1px;
+  background: rgba(223, 189, 116, 0.22);
+}
+.gal-walk__bar {
+  position: absolute;
+  inset: 0;
+  background: var(--zari-light);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* one photograph, at its own proportions: a share of the rail's height (cqh), never wider than --wmax */
+.gal-frame {
+  --cap: 48px; /* kept free under each photo for its caption */
+  --band: calc(100cqh - var(--cap));
+  --h: calc(var(--band) * 0.84);
+  --wmax: 60vw;
+  flex: none;
+}
+.gal-frame--wide {
+  --h: calc(var(--band) * 0.7);
+}
+.gal-frame--feature {
+  --h: calc(var(--band) * 0.97);
+}
+.gal-frame--up {
+  margin-bottom: calc(var(--band) * 0.12);
+}
+.gal-frame--down {
+  margin-top: calc(var(--band) * 0.12);
+}
+.gal-frame figure {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gal-frame__media {
+  position: relative;
+  overflow: hidden;
+  height: min(var(--h), calc(var(--wmax) / (var(--ar))));
+  aspect-ratio: var(--ar);
+  background: var(--velvet-deep);
+}
+/* wider than its frame, so it can drift sideways without showing an edge */
+.gal-frame__pan {
+  position: absolute;
+  inset: 0 -8%;
+}
+.gal-frame__pan img {
+  object-fit: cover;
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .gal-frame:hover .gal-frame__pan img {
+    transform: scale(1.05);
+  }
+}
+/* the bridal set gets a gold inner border, like a jewellery box lid */
+.gal-frame--feature .gal-frame__media::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: 1;
+  border: 1px solid rgba(223, 189, 116, 0.7);
+  pointer-events: none;
+}
+.gal-frame__cap {
+  /* takes the photo's width and never sets it */
+  width: 0;
+  min-width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.gal-frame__no {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--zari-light);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.gal-frame__no::after {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: rgba(223, 189, 116, 0.6);
+}
+.gal-frame__label {
+  font-family: var(--serif);
+  font-weight: 650;
+  font-stretch: 87.5%;
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.2;
+}
+.gal-end {
+  flex: none;
+  display: grid;
+  justify-items: start;
+  gap: 32px;
+  width: clamp(280px, 30vw, 520px);
+  padding-left: clamp(0px, 2vw, 40px);
+}
+
+/* portrait screens (phones, upright tablets): "Step" above the arch, "Inside" below it.
+   Keep in step with PHONE in Gallery.tsx. */
+@media (max-aspect-ratio: 85/100), (max-width: 760px) and (max-aspect-ratio: 1/1) {
+  .gal-door__stage {
+    --word: clamp(44px, min(15vw, 8.5svh), 120px);
+    /* enough room above for "Step" under the nav, and below for "Inside" and the script */
+    --arch-t: max(27%, calc(112px + var(--word)));
+    --arch-b: max(20%, calc(84px + var(--word)));
+    /* narrower on upright tablets, so the arch stays an arch */
+    --arch-x: max(12%, calc(50% - 24svh));
+  }
+  .gal-door__word--l {
+    right: auto;
+    left: var(--frame);
+    top: auto;
+    bottom: calc(100% - var(--arch-t) + 22px);
+  }
+  .gal-door__word--r {
+    left: auto;
+    right: var(--frame);
+    top: calc(100% - var(--arch-b) + 18px);
+  }
+  .gal-door__script {
+    left: auto;
+    right: var(--frame);
+    top: calc(100% - var(--arch-b) + 18px + var(--word) * 1.12);
+    font-size: clamp(30px, 8vw, 56px);
+  }
+  /* right-aligned here, so it tilts from its right end and drops away from "Inside" */
+  .gal-door__script .script {
+    margin: 0;
+    transform-origin: right center;
+  }
+  .gal-walk__lede {
+    font-size: 15px;
+  }
+  .gal-frame {
+    --wmax: 74vw;
+  }
+  .gal-frame--wide {
+    --wmax: 86vw;
+  }
+  .gal-frame--feature {
+    --wmax: 80vw;
+  }
+  .gal-end {
+    width: 78vw;
+    padding-left: 0;
+  }
+}
+
+/* phones held sideways: little height to spare, so a compact heading and captions */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .gal-door__caption {
+    bottom: 18px;
+  }
+  .gal-walk__stage {
+    --head: 84px;
+    padding-bottom: 30px;
+  }
+  .gal-walk__head {
+    align-items: center;
+  }
+  .gal-walk__title {
+    font-size: 20px;
+  }
+  .gal-walk__lede {
+    display: none;
+  }
+  .gal-walk__now {
+    font-size: 32px;
+  }
+  .gal-walk__rail {
+    margin-top: 8px;
+  }
+  .gal-walk__progress {
+    bottom: 14px;
+  }
+  .gal-frame {
+    --cap: 44px; /* a label may take two short lines here */
+  }
+  .gal-frame figure {
+    gap: 8px;
+  }
+  .gal-frame__no {
+    font-size: 12px;
+  }
+  .gal-frame__no::after {
+    display: none;
+  }
+  .gal-frame__label {
+    font-size: 15px;
+  }
+  .gal-end {
+    gap: 16px;
+  }
+  .gal-end .h2 {
+    font-size: 40px;
+  }
+}
+
+/* reduced motion: no scroll-driven movement; the arch stays as it is and the
+   photographs sit in a plain grid */
+@media (prefers-reduced-motion: reduce) {
+  .gal-door {
+    height: auto;
+  }
+  .gal-door__stage {
+    position: relative;
+  }
+  .gal-walk {
+    height: auto;
+  }
+  .gal-walk__stage {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    padding-block: clamp(64px, 10vh, 120px);
+  }
+  .gal-walk__rail {
+    flex: none;
+    margin-top: 48px;
+    container-type: normal;
+  }
+  .gal-walk__track {
+    position: relative;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .gal-frame {
+    --band: 56svh;
+  }
+  .gal-frame--up,
+  .gal-frame--down {
+    margin: 0;
+  }
+  .gal-frame__pan {
+    inset: 0;
+  }
+  .gal-walk__count,
+  .gal-walk__progress {
+    display: none;
+  }
+}
+
+/* ── narrowest phones: nav and footer ─────────────── */
+/* The footer name at its 44px minimum is ~345px wide and needs a 390px screen; below
+   that it ran off the right edge. Scaled with the screen it meets 44px at 400px. */
+@media (max-width: 400px) {
+  .footer__name {
+    font-size: 11vw;
+  }
+}
+/* the wordmark and menu button add up to ~367px, so the menu button ran off the edge below that */
+@media (max-width: 380px) {
+  .nav {
+    gap: 10px;
+  }
+  .wordmark {
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    gap: 8px;
+  }
+  .wordmark__lotus {
+    width: 22px;
+  }
+  .nav__menu {
+    gap: 8px;
   }
 }
